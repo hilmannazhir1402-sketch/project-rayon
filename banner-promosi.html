@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banner Promosi - Project Rayon Cicurug 8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --sky-400: #38bdf8;
+      --sky-500: #0ea5e9;
+      --sky-600: #0284c7;
+      --sky-700: #0369a1;
+      --sky-900: #0c4a6e;
+      --slate-500: #64748b;
+      --slate-700: #334155;
+      --slate-900: #0f172a;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 32px;
+      background: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .hint {
+      font-size: 14px;
+      color: #475569;
+      text-align: center;
+      max-width: 720px;
+      line-height: 1.6;
+    }
+    .hint strong { color: #0f172a; }
+
+    /* Banner canvas */
+    .banner {
+      width: 1200px;
+      height: 630px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 35%, #ffffff 100%);
+      color: var(--slate-900);
+      box-shadow: 0 30px 80px rgba(2, 132, 199, 0.18);
+    }
+
+    /* Decorative background */
+    .bg-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(2px);
+    }
+    .bg-orb.a {
+      width: 520px; height: 520px;
+      right: -120px; top: -160px;
+      background: radial-gradient(circle, rgba(56,189,248,0.35), rgba(56,189,248,0));
+    }
+    .bg-orb.b {
+      width: 420px; height: 420px;
+      left: -100px; bottom: -180px;
+      background: radial-gradient(circle, rgba(14,165,233,0.18), rgba(14,165,233,0));
+    }
+    .bg-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(2,132,199,0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(2,132,199,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 85%);
+    }
+    .bg-panel {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 430px;
+      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+    }
+    .bg-panel::before {
+      content: '';
+      position: absolute;
+      left: -80px; top: 0; bottom: 0;
+      width: 160px;
+      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+      transform: skewX(-8deg);
+      transform-origin: top;
+    }
+    .bg-panel-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .bg-panel-circle.c1 { width: 340px; height: 340px; right: -80px; top: -60px; }
+    .bg-panel-circle.c2 { width: 220px; height: 220px; right: 60px; bottom: -70px; border-color: rgba(255,255,255,0.1); }
+    .bg-panel-dot {
+      position: absolute; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35);
+    }
+
+    /* Content layout */
+    .content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 430px;
+    }
+    .left {
+      padding: 56px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(14,165,233,0.1);
+      color: var(--sky-700);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .eyebrow-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--sky-500);
+      box-shadow: 0 0 0 4px rgba(14,165,233,0.15);
+    }
+    .title {
+      font-size: 64px;
+      line-height: 0.98;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--slate-900);
+      margin-bottom: 12px;
+    }
+    .title span { color: var(--sky-600); }
+    .subtitle {
+      font-size: 24px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: #1e3a5f;
+      margin-bottom: 20px;
+      max-width: 620px;
+    }
+    .desc {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--slate-500);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+    .feature {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(14,165,233,0.12);
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f3f5c;
+      box-shadow: 0 2px 8px rgba(2,132,199,0.04);
+    }
+    .feature svg {
+      width: 16px; height: 16px; color: var(--sky-600); flex-shrink: 0;
+    }
+    .footer {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+    .footer-divider { width: 4px; height: 4px; border-radius: 50%; background: #94a3b8; }
+    .footer strong { color: var(--sky-700); font-weight: 700; }
+
+    /* Right panel */
+    .right {
+      padding: 52px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      color: white;
+    }
+    .panel-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 2px;
+    }
+    .mock-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(2px);
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .mock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .mock-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .mock-logo {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #e0f2fe);
+      color: var(--sky-700);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .mock-brand-name { font-size: 15px; font-weight: 700; }
+    .mock-brand-sub { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .mock-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      font-size: 11px;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-label { font-size: 11px; color: rgba(255,255,255,0.72); margin-bottom: 6px; font-weight: 500; }
+    .stat-value { font-size: 24px; font-weight: 800; line-height: 1; margin-bottom: 2px; }
+    .stat-note { font-size: 11px; color: #bae6fd; font-weight: 600; }
+    .role-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .role {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+    }
+    .role-icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      background: rgba(255,255,255,0.14);
+      flex-shrink: 0;
+    }
+    .role-icon svg { width: 18px; height: 18px; color: #e0f2fe; }
+    .role-name { font-size: 13px; font-weight: 700; }
+    .role-desc { font-size: 11px; color: rgba(255,255,255,0.68); margin-top: 1px; }
+    .panel-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+      font-weight: 500;
+    }
+    .panel-foot .brand {
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.01em;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner" id="banner" role="img" aria-label="Banner promosi Project Rayon Cicurug 8">
+    <div class="bg-grid"></div>
+    <div class="bg-orb a"></div>
+    <div class="bg-orb b"></div>
+    <div class="bg-panel">
+      <div class="bg-panel-circle c1"></div>
+      <div class="bg-panel-circle c2"></div>
+      <div class="bg-panel-dot" style="top:70px;right:170px;"></div>
+      <div class="bg-panel-dot" style="top:140px;right:80px;width:5px;height:5px;"></div>
+      <div class="bg-panel-dot" style="bottom:120px;right:280px;width:6px;height:6px;"></div>
+    </div>
+
+    <div class="content">
+      <div class="left">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>SMK Wikrama Bogor</div>
+        <h1 class="title">Project <span>Rayon</span></h1>
+        <p class="subtitle">Sistem Informasi Manajemen Rayon Cicurug 8</p>
+        <p class="desc">
+          Kelola kegiatan rayon dalam satu aplikasi web yang rapi, modern, dan mudah digunakan.
+          Dari kehadiran sampai kas, semua terpantau dengan jelas.
+        </p>
+
+        <div class="features">
+          <div class="feature">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+            Kehadiran
+          </div>
+          <div class="feature">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg>
+            Kas Rayon
+          </div>
+          <div class="feature">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+            Jadwal Piket
+          </div>
+          <div class="feature">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.467a23.849 23.849 0 0 1 0 3.467m0-3.467a23.849 23.849 0 0 0 0 3.467"/></svg>
+            Pengumuman
+          </div>
+          <div class="feature">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Zm14.25-12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+            Dokumentasi
+          </div>
+          <div class="feature">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"/></svg>
+            Saran &amp; Masukan
+          </div>
+        </div>
+
+        <div class="footer">
+          <span>Dibangun dengan <strong>Laravel 13</strong></span>
+          <span class="footer-divider"></span>
+          <span><strong>Tailwind CSS 4</strong></span>
+          <span class="footer-divider"></span>
+          <span>MySQL</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="panel-label">Manajemen Terpadu</div>
+        <div class="mock-card">
+          <div class="mock-top">
+            <div class="mock-brand">
+              <div class="mock-logo">R8</div>
+              <div>
+                <div class="mock-brand-name">Rayon Cicurug 8</div>
+                <div class="mock-brand-sub">Dashboard Rayon</div>
+              </div>
+            </div>
+            <div class="mock-pill">Aktif</div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-label">Kehadiran Hari Ini</div>
+              <div class="stat-value">98%</div>
+              <div class="stat-note">Terpantau</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Kas Rayon</div>
+              <div class="stat-value">Rapi</div>
+              <div class="stat-note">Tercatat</div>
+            </div>
+          </div>
+
+          <div class="role-list">
+            <div class="role">
+              <div class="role-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.118a7.5 7.5 0 0 1 15 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.5-1.632Z"/></svg>
+              </div>
+              <div>
+                <div class="role-name">Admin Guru</div>
+                <div class="role-desc">Kelola kehadiran &amp; kas rayon</div>
+              </div>
+            </div>
+            <div class="role">
+              <div class="role-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+              </div>
+              <div>
+                <div class="role-name">Ketua Rayon &amp; PS</div>
+                <div class="role-desc">Piket, kas, dokumentasi, saran</div>
+              </div>
+            </div>
+            <div class="role">
+              <div class="role-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/></svg>
+              </div>
+              <div>
+                <div class="role-name">Siswa</div>
+                <div class="role-desc">Lihat data &amp; kirim masukan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-foot">
+          <span class="brand">Project Rayon</span>
+          <span>Digital • Rapi • Terpadu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint">
+    <strong>Cara simpan sebagai foto:</strong> buka file ini di browser, lalu ambil screenshot area banner (1200×630).
+    Di Windows bisa pakai <strong>Win+Shift+S</strong>, atau di Chrome gunakan DevTools &rarr; Capture node screenshot pada elemen <code>#banner</code>.
+  </p>
+</body>
+</html>
