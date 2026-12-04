@@ -13,7 +13,7 @@
             <label for="login" class="block text-sm font-medium text-slate-700">Username atau Email</label>
             <input id="login" name="login" type="text" value="{{ old('login', session('registered_username')) }}" required autofocus
                    class="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
-                   placeholder="ketua atau ps">
+                   placeholder="Masukkan username atau email">
         </div>
 
         <div>
@@ -37,8 +37,8 @@
         </button>
     </form>
 
-    <div class="mt-5 rounded-xl bg-slate-50 p-3 text-xs text-slate-500">
-        <p class="font-semibold text-slate-700">Akun:</p>
-        <p class="mt-1">Ketua Rayon: <code>ketua</code> · PS: <code>ps</code> (password: <code>password</code>)</p>
+    <div class="mt-5 text-center text-sm text-slate-600">
+        Belum punya akun?
+        <a href="{{ route('register') }}" class="font-semibold text-sky-600 hover:underline">Daftar sebagai siswa</a>
     </div>
 @endsection

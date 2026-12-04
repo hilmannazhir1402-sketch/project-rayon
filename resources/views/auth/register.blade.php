@@ -26,6 +26,7 @@
             <input id="nis" name="nis" type="text" value="{{ old('nis') }}"
                    class="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
                    placeholder="Contoh: 0051234502">
+            <p class="mt-1 text-xs text-slate-500">Opsional. Isi NIS yang terdaftar agar akun terhubung ke data siswa.</p>
         </div>
 
         <div>

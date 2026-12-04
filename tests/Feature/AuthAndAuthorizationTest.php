@@ -2,13 +2,84 @@
 
 namespace Tests\Feature;
 
+use App\Models\Rayon;
+use App\Models\Student;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class AuthAndAuthorizationTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_student_can_register_and_link_an_existing_student_record(): void
+    {
+        $rayon = Rayon::factory()->create();
+        $student = Student::factory()->for($rayon)->create([
+            'nis' => '0087654321',
+            'user_id' => null,
+        ]);
+
+        $this->withoutVite()
+            ->get(route('register'))
+            ->assertOk()
+            ->assertSee('Registrasi Akun Siswa');
+
+        $this->post(route('register.store'), [
+            'username' => 'siswa_baru',
+            'email' => 'siswa.baru@wikrama.sch.id',
+            'nis' => '0087654321',
+            'password' => 'secret123',
+            'password_confirmation' => 'secret123',
+        ])
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('registered_username', 'siswa_baru');
+
+        $user = User::query()->where('username', 'siswa_baru')->firstOrFail();
+
+        $this->assertSame(User::ROLE_SISWA, $user->role);
+        $this->assertTrue(Hash::check('secret123', $user->password));
+        $this->assertSame($user->id, $student->fresh()->user_id);
+        $this->assertGuest();
+        $this->assertDatabaseHas('activity_logs', [
+            'user_id' => $user->id,
+            'aksi' => 'REGISTER',
+        ]);
+    }
+
+    public function test_student_registration_rejects_an_unknown_or_already_linked_nis(): void
+    {
+        $rayon = Rayon::factory()->create();
+        $linkedUser = User::factory()->siswa()->create();
+        Student::factory()->for($rayon)->create([
+            'nis' => '0011223344',
+            'user_id' => $linkedUser->id,
+        ]);
+
+        $this->from(route('register'))->post(route('register.store'), [
+            'username' => 'siswa_baru',
+            'email' => 'siswa.baru@wikrama.sch.id',
+            'nis' => '0000000000',
+            'password' => 'secret123',
+            'password_confirmation' => 'secret123',
+        ])
+            ->assertRedirect(route('register'))
+            ->assertSessionHasErrors('nis');
+
+        $this->from(route('register'))->post(route('register.store'), [
+            'username' => 'siswa_lain',
+            'email' => 'siswa.lain@wikrama.sch.id',
+            'nis' => '0011223344',
+            'password' => 'secret123',
+            'password_confirmation' => 'secret123',
+        ])
+            ->assertRedirect(route('register'))
+            ->assertSessionHasErrors('nis');
+
+        $this->assertDatabaseMissing('users', ['username' => 'siswa_baru']);
+        $this->assertDatabaseMissing('users', ['username' => 'siswa_lain']);
+    }
 
     public function test_user_can_login_with_username_or_email_and_logout(): void
     {
