@@ -15,7 +15,9 @@
 
                 <div class="relative">
                     <div class="flex items-center gap-3">
-                        <div class="flex size-12 items-center justify-center rounded-2xl bg-white text-xl font-black text-sky-700 shadow-lg">R</div>
+                        <div class="flex size-12 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-lg">
+                            <img src="{{ asset('images/wikrama-logo.png') }}" alt="Logo SMK Wikrama Bogor" class="size-full object-contain p-0.5">
+                        </div>
                         <div>
                             <p class="text-lg font-bold tracking-tight">Rayon Cicurug 8</p>
                             <p class="text-xs text-sky-200">SMK Wikrama Bogor</p>
@@ -55,7 +57,9 @@
             <main class="flex items-center justify-center px-4 py-10 sm:px-8">
                 <div class="w-full max-w-md">
                     <div class="mb-6 flex items-center gap-3 lg:hidden">
-                        <div class="flex size-11 items-center justify-center rounded-2xl bg-sky-500 text-lg font-bold text-white shadow-md">R</div>
+                        <div class="flex size-11 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-md">
+                            <img src="{{ asset('images/wikrama-logo.png') }}" alt="Logo SMK Wikrama Bogor" class="size-full object-contain p-0.5">
+                        </div>
                         <div>
                             <p class="text-base font-bold text-slate-900">Rayon Cicurug 8</p>
                             <p class="text-xs text-slate-500">SMK Wikrama Bogor</p>

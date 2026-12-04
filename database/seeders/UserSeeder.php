@@ -31,7 +31,7 @@ class UserSeeder extends Seeder
             ['username' => 'ps'],
             [
                 'email' => 'ps@cicurug8.sch.id',
-                'password' => 'password',
+                'password' => 'bdp1345',
                 'role' => User::ROLE_PS,
             ]
         );
