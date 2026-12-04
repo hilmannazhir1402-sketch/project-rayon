@@ -13,7 +13,7 @@ class StudentSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Run the database seeds.
+     * Jalankan data awal database.
      */
     public function run(): void
     {
@@ -21,7 +21,7 @@ class StudentSeeder extends Seeder
         $siswaUser = User::query()->where('username', 'siswa')->first();
 
         /**
-         * Sample students for Rayon Cicurug 8.
+         * Contoh data siswa untuk Rayon Cicurug 8.
          *
          * @var list<array{nis: string, nama: string, kelas: string, rombel: string, nomor_hp: string, tanggal_lahir: string}>
          */

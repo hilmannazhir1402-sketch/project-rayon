@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
 class PsController extends Controller
 {
     /**
-     * Display a listing of PS (Pembimbing Siswa) with filtering, sorting, and eager loading.
+     * Tampilkan daftar PS (Pembimbing Siswa) dengan filter, pengurutan, dan eager loading.
      */
     public function index(Request $request): View
     {
@@ -50,7 +50,7 @@ class PsController extends Controller
     }
 
     /**
-     * Show the form for creating a new PS record.
+     * Tampilkan formulir untuk menambah data PS baru.
      */
     public function create(): View
     {
@@ -60,7 +60,7 @@ class PsController extends Controller
     }
 
     /**
-     * Store a newly created PS and optional user account inside a DB transaction.
+     * Simpan PS baru dan akun pengguna opsional dalam satu DB transaction.
      */
     public function store(StorePsRequest $request): RedirectResponse
     {
@@ -102,7 +102,7 @@ class PsController extends Controller
     }
 
     /**
-     * Show the form for editing the specified PS record.
+     * Tampilkan formulir untuk mengubah data PS yang dipilih.
      */
     public function edit(Ps $ps): View
     {
@@ -115,7 +115,7 @@ class PsController extends Controller
     }
 
     /**
-     * Update the specified PS and linked user account inside a DB transaction.
+     * Perbarui PS yang dipilih beserta akun pengguna terkait dalam satu DB transaction.
      */
     public function update(UpdatePsRequest $request, Ps $ps): RedirectResponse
     {
@@ -154,7 +154,7 @@ class PsController extends Controller
     }
 
     /**
-     * Remove the specified PS inside a DB transaction.
+     * Hapus PS yang dipilih dalam satu DB transaction.
      */
     public function destroy(Request $request, Ps $ps): RedirectResponse
     {

@@ -11,11 +11,11 @@ class UserSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Run the database seeds.
+     * Jalankan data awal database.
      */
     public function run(): void
     {
-        // Keep only the two required accounts.
+        // Pertahankan hanya dua akun yang diwajibkan.
         User::query()->whereIn('username', ['admin', 'guru', 'siswa'])->delete();
 
         User::query()->updateOrCreate(

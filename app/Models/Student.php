@@ -17,7 +17,7 @@ class Student extends Model
     use HasFactory;
 
     /**
-     * Get the attributes that should be cast.
+     * Ambil atribut yang harus dikonversi tipe datanya.
      *
      * @return array<string, string>
      */
@@ -29,7 +29,7 @@ class Student extends Model
     }
 
     /**
-     * Get the user account linked to this student, if any.
+     * Ambil akun pengguna yang terhubung dengan siswa ini, jika ada.
      *
      * @return BelongsTo<User, $this>
      */
@@ -39,7 +39,7 @@ class Student extends Model
     }
 
     /**
-     * Get the rayon this student belongs to.
+     * Ambil rayon tempat siswa ini berada.
      *
      * @return BelongsTo<Rayon, $this>
      */
@@ -49,7 +49,7 @@ class Student extends Model
     }
 
     /**
-     * Get the attendance records for this student.
+     * Ambil catatan kehadiran siswa ini.
      *
      * @return HasMany<Kehadiran, $this>
      */
@@ -59,7 +59,7 @@ class Student extends Model
     }
 
     /**
-     * Get the attendance record for today, if already recorded.
+     * Ambil catatan kehadiran hari ini jika sudah dicatat.
      *
      * @return HasOne<Kehadiran, $this>
      */
@@ -69,7 +69,7 @@ class Student extends Model
     }
 
     /**
-     * Get the piket (cleaning duty) schedules for this student.
+     * Ambil jadwal piket siswa ini.
      *
      * @return HasMany<JadwalPiket, $this>
      */

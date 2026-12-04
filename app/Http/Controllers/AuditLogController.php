@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 class AuditLogController extends Controller
 {
     /**
-     * Display trigger-generated kas audit logs and transaction activity logs.
+     * Tampilkan log audit kas yang dibuat trigger dan log aktivitas transaksi.
      */
     public function __invoke(Request $request): View
     {

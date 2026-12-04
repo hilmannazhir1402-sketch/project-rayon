@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class SaranMasukan extends Model
 {
     /**
-     * Get the user who submitted the suggestion.
+     * Ambil pengguna yang mengirim saran atau masukan.
      *
      * @return BelongsTo<User, $this>
      */

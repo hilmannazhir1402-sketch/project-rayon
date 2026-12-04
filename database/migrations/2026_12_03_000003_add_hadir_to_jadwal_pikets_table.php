@@ -7,8 +7,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Track whether a student attended the piket duty for a schedule row.
-     * A null value means the attendance has not been marked yet.
+     * Catat apakah siswa hadir pada jadwal piket.
+     * Nilai null berarti kehadiran belum ditandai.
      */
     public function up(): void
     {

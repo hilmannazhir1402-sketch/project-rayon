@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 class SaranMasukanController extends Controller
 {
     /**
-     * Store a new suggestion/feedback from a student.
+     * Simpan saran atau masukan baru dari siswa.
      */
     public function store(Request $request): RedirectResponse
     {

@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
 class AuthController extends Controller
 {
     /**
-     * Display the login page.
+     * Tampilkan halaman login.
      */
     public function showLogin(): View
     {
@@ -25,7 +25,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Handle an authentication request using email or username.
+     * Proses permintaan autentikasi menggunakan email atau username.
      */
     public function login(LoginRequest $request): RedirectResponse
     {
@@ -56,7 +56,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Display the student self-registration page.
+     * Tampilkan halaman registrasi mandiri siswa.
      */
     public function showRegister(): View
     {
@@ -64,7 +64,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Display the forgot password guidance page.
+     * Tampilkan halaman petunjuk lupa password.
      */
     public function showForgotPassword(): View
     {
@@ -72,8 +72,8 @@ class AuthController extends Controller
     }
 
     /**
-     * Handle a registration request and create a siswa user inside a transaction.
-     * The new account is not logged in automatically: the user must sign in first.
+     * Proses registrasi dan buat pengguna siswa dalam satu transaksi.
+     * Akun baru tidak langsung login; pengguna harus masuk terlebih dahulu.
      */
     public function register(RegisterRequest $request): RedirectResponse
     {
@@ -111,7 +111,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Log the authenticated user out of the application.
+     * Keluarkan pengguna yang sedang login dari aplikasi.
      */
     public function logout(Request $request): RedirectResponse
     {

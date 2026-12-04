@@ -12,7 +12,7 @@ class JadwalPiketSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Run the database seeds.
+     * Jalankan data awal database.
      */
     public function run(): void
     {
@@ -29,7 +29,7 @@ class JadwalPiketSeeder extends Seeder
         }
 
         foreach ($hariKerja as $hariIndex => $hari) {
-            // Assign two students per day, rotating through the roster.
+            // Tugaskan dua siswa setiap hari secara bergilir berdasarkan daftar siswa.
             for ($slot = 0; $slot < 2; $slot++) {
                 $student = $students[($hariIndex * 2 + $slot) % $students->count()];
 

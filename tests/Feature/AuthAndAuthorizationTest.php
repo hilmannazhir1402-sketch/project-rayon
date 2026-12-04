@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Student;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -43,19 +42,21 @@ class AuthAndAuthorizationTest extends TestCase
         $ps = User::factory()->ps()->create();
         $siswa = User::factory()->siswa()->create();
 
-        // Admin can access master rayons, ps, and audit logs.
+        // Admin dapat mengakses data master rayon, PS, dan log audit.
         $this->actingAs($admin)->withoutVite()->get(route('rayons.index'))->assertOk();
         $this->actingAs($admin)->withoutVite()->get(route('ps.index'))->assertOk();
         $this->actingAs($admin)->withoutVite()->get(route('audit-logs.index'))->assertOk();
 
-        // PS cannot access admin-only master rayons, ps management, and audit logs, but can access student/kas create.
+        // PS tidak dapat mengakses rayon master, pengelolaan PS, dan log audit khusus admin,
+        // tetapi tetap dapat membuat data siswa dan kas.
         $this->actingAs($ps)->withoutVite()->get(route('rayons.index'))->assertForbidden();
         $this->actingAs($ps)->withoutVite()->get(route('ps.index'))->assertForbidden();
         $this->actingAs($ps)->withoutVite()->get(route('students.create'))->assertOk();
         $this->actingAs($ps)->withoutVite()->get(route('kas-rayons.create'))->assertOk();
         $this->actingAs($ps)->withoutVite()->get(route('audit-logs.index'))->assertForbidden();
 
-        // Siswa can access read-only views, but is forbidden from creating/modifying or viewing admin pages.
+        // Siswa dapat membuka tampilan baca saja, tetapi dilarang membuat, mengubah,
+        // atau membuka halaman khusus admin.
         $this->actingAs($siswa)->withoutVite()->get(route('students.index'))->assertOk();
         $this->actingAs($siswa)->withoutVite()->get(route('kehadirans.index'))->assertOk();
         $this->actingAs($siswa)->withoutVite()->get(route('jadwal-pikets.index'))->assertOk();

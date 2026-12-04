@@ -11,7 +11,7 @@ class RayonSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Run the database seeds.
+     * Jalankan data awal database.
      */
     public function run(): void
     {

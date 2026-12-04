@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserHasRole
 {
     /**
-     * Handle an incoming request and verify the user possesses one of the allowed roles.
+     * Tangani permintaan masuk dan pastikan pengguna memiliki salah satu role yang diizinkan.
      */
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {

@@ -18,7 +18,7 @@ class JadwalPiket extends Model
     use HasFactory;
 
     /**
-     * Get the attributes that should be cast.
+     * Ambil atribut yang harus dikonversi tipe datanya.
      *
      * @return array<string, string>
      */
@@ -30,7 +30,7 @@ class JadwalPiket extends Model
     }
 
     /**
-     * Get the student assigned to this piket schedule.
+     * Ambil siswa yang ditugaskan pada jadwal piket ini.
      *
      * @return BelongsTo<Student, $this>
      */

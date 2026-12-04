@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
 class StudentController extends Controller
 {
     /**
-     * Build a filtered & sorted Student Eloquent query for both index and exports.
+     * Bangun kueri Eloquent Student yang sudah difilter dan diurutkan untuk daftar dan ekspor.
      *
      * @return Builder<Student>
      */
@@ -59,7 +59,7 @@ class StudentController extends Controller
     }
 
     /**
-     * Display a listing of students.
+     * Tampilkan daftar siswa.
      */
     public function index(Request $request): View
     {
@@ -84,7 +84,7 @@ class StudentController extends Controller
     }
 
     /**
-     * Show the form for creating a new student.
+     * Tampilkan formulir untuk menambah siswa baru.
      */
     public function create(): View
     {
@@ -94,7 +94,7 @@ class StudentController extends Controller
     }
 
     /**
-     * Store a newly created student (and optional user account) inside a DB transaction.
+     * Simpan siswa baru beserta akun pengguna opsional dalam satu DB transaction.
      */
     public function store(StoreStudentRequest $request): RedirectResponse
     {
@@ -140,7 +140,7 @@ class StudentController extends Controller
     }
 
     /**
-     * Display the specified student with eager-loaded history.
+     * Tampilkan siswa yang dipilih beserta riwayatnya.
      */
     public function show(Student $student): View
     {
@@ -157,7 +157,7 @@ class StudentController extends Controller
     }
 
     /**
-     * Show the form for editing the specified student.
+     * Tampilkan formulir untuk mengubah siswa yang dipilih.
      */
     public function edit(Student $student): View
     {
@@ -170,7 +170,7 @@ class StudentController extends Controller
     }
 
     /**
-     * Update the specified student and linked user account inside a DB transaction.
+     * Perbarui siswa yang dipilih beserta akun pengguna terkait dalam satu DB transaction.
      */
     public function update(UpdateStudentRequest $request, Student $student): RedirectResponse
     {
@@ -213,7 +213,7 @@ class StudentController extends Controller
     }
 
     /**
-     * Remove the specified student inside a DB transaction.
+     * Hapus siswa yang dipilih dalam satu DB transaction.
      */
     public function destroy(Request $request, Student $student): RedirectResponse
     {

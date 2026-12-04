@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
 class JadwalPiketController extends Controller
 {
     /**
-     * Build a filtered & sorted JadwalPiket Eloquent query for index and exports.
+     * Bangun kueri Eloquent JadwalPiket yang sudah difilter dan diurutkan untuk daftar dan ekspor.
      *
      * @return Builder<JadwalPiket>
      */
@@ -56,7 +56,7 @@ class JadwalPiketController extends Controller
     }
 
     /**
-     * Display a listing of piket schedules.
+     * Tampilkan daftar jadwal piket.
      */
     public function index(Request $request): View
     {
@@ -85,7 +85,7 @@ class JadwalPiketController extends Controller
     }
 
     /**
-     * Show the form for creating a new piket schedule.
+     * Tampilkan formulir untuk menambah jadwal piket baru.
      */
     public function create(): View
     {
@@ -100,7 +100,7 @@ class JadwalPiketController extends Controller
     }
 
     /**
-     * Store a newly created piket schedule inside a DB transaction.
+     * Simpan jadwal piket baru dalam satu DB transaction.
      */
     public function store(StoreJadwalPiketRequest $request): RedirectResponse
     {
@@ -124,7 +124,7 @@ class JadwalPiketController extends Controller
     }
 
     /**
-     * Show the form for editing a piket schedule.
+     * Tampilkan formulir untuk mengubah jadwal piket.
      */
     public function edit(JadwalPiket $jadwalPiket): View
     {
@@ -140,7 +140,7 @@ class JadwalPiketController extends Controller
     }
 
     /**
-     * Update the specified piket schedule inside a DB transaction.
+     * Perbarui jadwal piket yang dipilih dalam satu DB transaction.
      */
     public function update(UpdateJadwalPiketRequest $request, JadwalPiket $jadwalPiket): RedirectResponse
     {
@@ -164,7 +164,7 @@ class JadwalPiketController extends Controller
     }
 
     /**
-     * Update whether the student attended the piket duty for this schedule.
+     * Perbarui status kehadiran siswa pada jadwal piket ini.
      */
     public function updateKehadiran(Request $request, JadwalPiket $jadwalPiket): RedirectResponse
     {
@@ -192,7 +192,7 @@ class JadwalPiketController extends Controller
     }
 
     /**
-     * Remove the specified piket schedule inside a DB transaction.
+     * Hapus jadwal piket yang dipilih dalam satu DB transaction.
      */
     public function destroy(Request $request, JadwalPiket $jadwalPiket): RedirectResponse
     {

@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 class RayonController extends Controller
 {
     /**
-     * Display a listing of master rayon records with filtering and sorting.
+     * Tampilkan daftar data master rayon dengan filter dan pengurutan.
      */
     public function index(Request $request): View
     {
@@ -43,7 +43,7 @@ class RayonController extends Controller
     }
 
     /**
-     * Show the form for creating a new rayon.
+     * Tampilkan formulir untuk menambah rayon baru.
      */
     public function create(): View
     {
@@ -51,7 +51,7 @@ class RayonController extends Controller
     }
 
     /**
-     * Store a newly created rayon in storage.
+     * Simpan rayon baru ke penyimpanan.
      */
     public function store(StoreRayonRequest $request): RedirectResponse
     {
@@ -79,7 +79,7 @@ class RayonController extends Controller
     }
 
     /**
-     * Display the specified rayon details.
+     * Tampilkan detail rayon yang dipilih.
      */
     public function show(Rayon $rayon): View
     {
@@ -93,7 +93,7 @@ class RayonController extends Controller
     }
 
     /**
-     * Show the form for editing the specified rayon.
+     * Tampilkan formulir untuk mengubah rayon yang dipilih.
      */
     public function edit(Rayon $rayon): View
     {
@@ -103,7 +103,7 @@ class RayonController extends Controller
     }
 
     /**
-     * Update the specified rayon in storage.
+     * Perbarui rayon yang dipilih dalam penyimpanan.
      */
     public function update(UpdateRayonRequest $request, Rayon $rayon): RedirectResponse
     {
@@ -127,7 +127,7 @@ class RayonController extends Controller
     }
 
     /**
-     * Remove the specified rayon from storage.
+     * Hapus rayon yang dipilih dari penyimpanan.
      */
     public function destroy(Request $request, Rayon $rayon): RedirectResponse
     {

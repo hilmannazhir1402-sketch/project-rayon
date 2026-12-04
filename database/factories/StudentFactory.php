@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class StudentFactory extends Factory
 {
     /**
-     * Define the model's default state.
+     * Tentukan nilai bawaan model.
      *
      * @return array<string, mixed>
      */

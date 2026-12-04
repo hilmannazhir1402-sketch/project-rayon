@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ActivityLog extends Model
 {
     /**
-     * Get the user who performed this activity.
+     * Ambil pengguna yang melakukan aktivitas ini.
      *
      * @return BelongsTo<User, $this>
      */

@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class KehadiranFactory extends Factory
 {
     /**
-     * Define the model's default state.
+     * Tentukan nilai bawaan model.
      *
      * @return array<string, mixed>
      */

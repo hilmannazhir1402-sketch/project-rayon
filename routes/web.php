@@ -30,14 +30,14 @@ Route::middleware('auth')->group(function (): void {
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 
-    // Admin Guru only: master data & PS management.
+    // Khusus Admin Guru: data master dan pengelolaan PS.
     Route::middleware('role:guru')->group(function (): void {
         Route::resource('rayons', RayonController::class);
         Route::resource('ps', PsController::class)->except(['show'])->parameters(['ps' => 'ps']);
     });
 
-    // Admin Guru & PS: student, attendance, piket, announcement management,
-    // audit logs, kas editing, and PDF exports.
+    // Admin Guru & PS: pengelolaan siswa, kehadiran, piket, pengumuman,
+    // log audit, penyuntingan kas, dan ekspor PDF.
     Route::middleware('role:guru,ps')->group(function (): void {
         Route::resource('students', StudentController::class)->only(['create', 'store', 'edit', 'update', 'destroy']);
         Route::resource('kehadirans', KehadiranController::class)->only(['create', 'store', 'edit', 'update', 'destroy']);
@@ -58,7 +58,7 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/audit-logs', AuditLogController::class)->name('audit-logs.index');
     });
 
-    // Admin Guru, PS, and Admin Siswa: record cash and mark piket attendance.
+    // Admin Guru, PS, dan Admin Siswa: mencatat kas dan menandai kehadiran piket.
     Route::middleware('role:guru,ps,ketua')->group(function (): void {
         Route::get('/kas-rayons/create', [KasRayonController::class, 'create'])->name('kas-rayons.create');
         Route::post('/kas-rayons', [KasRayonController::class, 'store'])->name('kas-rayons.store');
@@ -66,19 +66,19 @@ Route::middleware('auth')->group(function (): void {
         Route::patch('/jadwal-pikets/{jadwalPiket}/kehadiran', [JadwalPiketController::class, 'updateKehadiran'])->name('jadwal-pikets.kehadiran');
     });
 
-    // PS & Admin Siswa: documentation management.
+    // PS & Admin Siswa: pengelolaan dokumentasi.
     Route::middleware('role:ps,ketua')->group(function (): void {
         Route::get('/dokumentasis/create', [DokumentasiController::class, 'create'])->name('dokumentasis.create');
         Route::post('/dokumentasis', [DokumentasiController::class, 'store'])->name('dokumentasis.store');
         Route::delete('/dokumentasis/{dokumentasi}', [DokumentasiController::class, 'destroy'])->name('dokumentasis.destroy');
     });
 
-    // Siswa: send suggestion/feedback.
+    // Siswa: mengirim saran atau masukan.
     Route::middleware('role:siswa')->group(function (): void {
         Route::post('/saran-masukan', [SaranMasukanController::class, 'store'])->name('saran-masukan.store');
     });
 
-    // Read-only views accessible to every authenticated role.
+    // Tampilan baca saja yang dapat diakses semua role yang sudah login.
     Route::middleware('role:guru,ps,ketua,siswa')->group(function (): void {
         Route::get('/students', [StudentController::class, 'index'])->name('students.index');
         Route::get('/students/{student}', [StudentController::class, 'show'])->name('students.show');

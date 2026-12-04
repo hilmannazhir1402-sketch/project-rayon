@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Storage;
 class Dokumentasi extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * Ambil atribut yang harus dikonversi tipe datanya.
      *
      * @return array<string, string>
      */
@@ -23,7 +23,7 @@ class Dokumentasi extends Model
     }
 
     /**
-     * Get the user who uploaded this documentation photo.
+     * Ambil pengguna yang mengunggah foto dokumentasi ini.
      *
      * @return BelongsTo<User, $this>
      */
@@ -33,7 +33,7 @@ class Dokumentasi extends Model
     }
 
     /**
-     * Public URL for the stored photo.
+     * URL publik untuk foto yang tersimpan.
      */
     public function fotoUrl(): string
     {

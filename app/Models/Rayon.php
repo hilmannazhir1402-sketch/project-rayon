@@ -15,7 +15,7 @@ class Rayon extends Model
     use HasFactory;
 
     /**
-     * The model's default values for attributes.
+     * Nilai bawaan atribut untuk model.
      *
      * @var array<string, mixed>
      */
@@ -24,7 +24,7 @@ class Rayon extends Model
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * Ambil atribut yang harus dikonversi tipe datanya.
      *
      * @return array<string, string>
      */
@@ -36,7 +36,7 @@ class Rayon extends Model
     }
 
     /**
-     * Get the students belonging to this rayon.
+     * Ambil siswa yang berada di rayon ini.
      *
      * @return HasMany<Student, $this>
      */
@@ -46,7 +46,7 @@ class Rayon extends Model
     }
 
     /**
-     * Get the PS (Pengurus Student) members belonging to this rayon.
+     * Ambil anggota PS (Pengurus Siswa) yang berada di rayon ini.
      *
      * @return HasMany<Ps, $this>
      */
@@ -56,7 +56,7 @@ class Rayon extends Model
     }
 
     /**
-     * Get the kas rayon transactions for this rayon.
+     * Ambil transaksi kas rayon untuk rayon ini.
      *
      * @return HasMany<KasRayon, $this>
      */
@@ -66,7 +66,7 @@ class Rayon extends Model
     }
 
     /**
-     * Get the trigger-generated audit logs for this rayon's cash transactions.
+     * Ambil log audit hasil trigger untuk transaksi kas rayon ini.
      *
      * @return HasMany<KasAuditLog, $this>
      */
@@ -76,7 +76,7 @@ class Rayon extends Model
     }
 
     /**
-     * Get the announcements published for this rayon.
+     * Ambil pengumuman yang dipublikasikan untuk rayon ini.
      *
      * @return HasMany<Pengumuman, $this>
      */

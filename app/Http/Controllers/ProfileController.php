@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 class ProfileController extends Controller
 {
     /**
-     * Display the authenticated user's profile.
+     * Tampilkan profil pengguna yang sedang login.
      */
     public function edit(): View
     {
@@ -28,7 +28,7 @@ class ProfileController extends Controller
     }
 
     /**
-     * Update the authenticated user's account and profile data.
+     * Perbarui akun dan data profil pengguna yang sedang login.
      */
     public function update(UpdateProfileRequest $request): RedirectResponse
     {
@@ -72,7 +72,7 @@ class ProfileController extends Controller
     }
 
     /**
-     * Update the authenticated user's password.
+     * Perbarui password pengguna yang sedang login.
      */
     public function updatePassword(UpdatePasswordRequest $request): RedirectResponse
     {

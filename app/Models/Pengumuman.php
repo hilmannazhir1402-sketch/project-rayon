@@ -10,14 +10,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Pengumuman extends Model
 {
     /**
-     * The table associated with the model.
+     * Tabel yang terhubung dengan model.
      *
      * @var string
      */
     protected $table = 'pengumumans';
 
     /**
-     * Get the attributes that should be cast.
+     * Ambil atribut yang harus dikonversi tipe datanya.
      *
      * @return array<string, string>
      */
@@ -30,7 +30,7 @@ class Pengumuman extends Model
     }
 
     /**
-     * Get the user (admin/PS) who published this announcement.
+     * Ambil pengguna (admin/PS) yang memublikasikan pengumuman ini.
      *
      * @return BelongsTo<User, $this>
      */
@@ -40,7 +40,7 @@ class Pengumuman extends Model
     }
 
     /**
-     * Get the rayon this announcement belongs to.
+     * Ambil rayon yang memiliki pengumuman ini.
      *
      * @return BelongsTo<Rayon, $this>
      */

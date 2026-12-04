@@ -37,7 +37,7 @@ class DokumentasiController extends Controller
     }
 
     /**
-     * Store a newly uploaded documentation photo.
+     * Simpan foto dokumentasi yang baru diunggah.
      */
     public function store(Request $request): RedirectResponse
     {
@@ -75,7 +75,7 @@ class DokumentasiController extends Controller
     }
 
     /**
-     * Remove a documentation photo and its stored file.
+     * Hapus foto dokumentasi beserta berkas penyimpanannya.
      */
     public function destroy(Request $request, Dokumentasi $dokumentasi): RedirectResponse
     {

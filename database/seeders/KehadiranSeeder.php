@@ -12,7 +12,7 @@ class KehadiranSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Run the database seeds.
+     * Jalankan data awal database.
      */
     public function run(): void
     {
@@ -37,8 +37,8 @@ class KehadiranSeeder extends Seeder
     }
 
     /**
-     * Create or update a single attendance record without producing duplicates
-     * when the seeder is run more than once.
+     * Buat atau perbarui satu catatan kehadiran tanpa duplikat
+     * ketika seeder dijalankan lebih dari sekali.
      */
     private function seedAttendance(Student $student, string $tanggal, string $status): void
     {

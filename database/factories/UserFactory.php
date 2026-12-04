@@ -13,12 +13,12 @@ use Illuminate\Support\Str;
 class UserFactory extends Factory
 {
     /**
-     * The current password being used by the factory.
+     * Password saat ini yang digunakan oleh factory.
      */
     protected static ?string $password;
 
     /**
-     * Define the model's default state.
+     * Tentukan nilai bawaan model.
      *
      * @return array<string, mixed>
      */
@@ -35,7 +35,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * Tandai bahwa alamat email model belum diverifikasi.
      */
     public function unverified(): static
     {
@@ -45,7 +45,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the user is the teacher administrator.
+     * Tandai bahwa pengguna adalah administrator guru.
      */
     public function guru(): static
     {
@@ -55,7 +55,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the user is the student administrator (rayon chairman).
+     * Tandai bahwa pengguna adalah administrator siswa (ketua rayon).
      */
     public function ketua(): static
     {
@@ -65,7 +65,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * Backwards-compatible alias for the teacher administrator role.
+     * Alias kompatibel lama untuk role administrator guru.
      */
     public function admin(): static
     {
@@ -73,7 +73,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the user has the PS (Pengurus Student) role.
+     * Tandai bahwa pengguna memiliki role PS (Pengurus Siswa).
      */
     public function ps(): static
     {
@@ -83,7 +83,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the user has the siswa role.
+     * Tandai bahwa pengguna memiliki role siswa.
      */
     public function siswa(): static
     {

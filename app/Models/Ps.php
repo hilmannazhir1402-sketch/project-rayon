@@ -15,14 +15,14 @@ class Ps extends Model
     use HasFactory;
 
     /**
-     * The table associated with the model.
+     * Tabel yang terhubung dengan model.
      *
      * @var string
      */
     protected $table = 'ps';
 
     /**
-     * Get the user account linked to this PS member, if any.
+     * Ambil akun pengguna yang terhubung dengan anggota PS ini, jika ada.
      *
      * @return BelongsTo<User, $this>
      */
@@ -32,7 +32,7 @@ class Ps extends Model
     }
 
     /**
-     * Get the rayon this PS member belongs to.
+     * Ambil rayon tempat anggota PS ini berada.
      *
      * @return BelongsTo<Rayon, $this>
      */

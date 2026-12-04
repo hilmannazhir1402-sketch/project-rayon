@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 class PengumumanController extends Controller
 {
     /**
-     * Display a listing of announcements.
+     * Tampilkan daftar pengumuman.
      */
     public function index(Request $request): View
     {
@@ -42,7 +42,7 @@ class PengumumanController extends Controller
     }
 
     /**
-     * Show the form for creating a new announcement.
+     * Tampilkan formulir untuk menambah pengumuman baru.
      */
     public function create(): View
     {
@@ -52,7 +52,7 @@ class PengumumanController extends Controller
     }
 
     /**
-     * Store a newly created announcement inside a DB transaction.
+     * Simpan pengumuman baru dalam satu DB transaction.
      */
     public function store(StorePengumumanRequest $request): RedirectResponse
     {
@@ -85,7 +85,7 @@ class PengumumanController extends Controller
     }
 
     /**
-     * Show the form for editing an announcement.
+     * Tampilkan formulir untuk mengubah pengumuman.
      */
     public function edit(Pengumuman $pengumuman): View
     {
@@ -96,7 +96,7 @@ class PengumumanController extends Controller
     }
 
     /**
-     * Update the specified announcement inside a DB transaction.
+     * Perbarui pengumuman yang dipilih dalam satu DB transaction.
      */
     public function update(UpdatePengumumanRequest $request, Pengumuman $pengumuman): RedirectResponse
     {
@@ -126,7 +126,7 @@ class PengumumanController extends Controller
     }
 
     /**
-     * Remove the specified announcement inside a DB transaction.
+     * Hapus pengumuman yang dipilih dalam satu DB transaction.
      */
     public function destroy(Request $request, Pengumuman $pengumuman): RedirectResponse
     {

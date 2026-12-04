@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\DB;
 class KehadiranController extends Controller
 {
     /**
-     * Build a filtered & sorted Kehadiran Eloquent query for index and exports.
+     * Bangun kueri Eloquent Kehadiran yang sudah difilter dan diurutkan untuk daftar dan ekspor.
      *
      * @return Builder<Kehadiran>
      */
@@ -63,7 +63,7 @@ class KehadiranController extends Controller
     }
 
     /**
-     * Resolve monthly recap filters (month, period, and class).
+     * Tetapkan filter rekap bulanan (bulan, periode, dan kelas).
      *
      * @return array{0: string, 1: Carbon, 2: Carbon, 3: string}
      */
@@ -83,7 +83,7 @@ class KehadiranController extends Controller
     }
 
     /**
-     * Build the monthly attendance recap for every student.
+     * Bangun rekap kehadiran bulanan untuk setiap siswa.
      *
      * @return Collection<int, Student>
      */
@@ -121,7 +121,7 @@ class KehadiranController extends Controller
     }
 
     /**
-     * Display a listing of attendance records.
+     * Tampilkan daftar catatan kehadiran.
      */
     public function index(Request $request): View
     {
@@ -162,7 +162,7 @@ class KehadiranController extends Controller
     }
 
     /**
-     * Show the form for recording new attendance.
+     * Tampilkan formulir untuk mencatat kehadiran baru.
      */
     public function create(): View
     {
@@ -176,7 +176,7 @@ class KehadiranController extends Controller
     }
 
     /**
-     * Store a newly created attendance record inside a DB transaction.
+     * Simpan catatan kehadiran baru dalam satu DB transaction.
      */
     public function store(StoreKehadiranRequest $request): RedirectResponse
     {
@@ -202,7 +202,7 @@ class KehadiranController extends Controller
     }
 
     /**
-     * Show the form for editing an attendance record.
+     * Tampilkan formulir untuk mengubah catatan kehadiran.
      */
     public function edit(Kehadiran $kehadiran): View
     {
@@ -217,7 +217,7 @@ class KehadiranController extends Controller
     }
 
     /**
-     * Update the specified attendance record inside a DB transaction.
+     * Perbarui catatan kehadiran yang dipilih dalam satu DB transaction.
      */
     public function update(UpdateKehadiranRequest $request, Kehadiran $kehadiran): RedirectResponse
     {
@@ -241,7 +241,7 @@ class KehadiranController extends Controller
     }
 
     /**
-     * Remove the specified attendance record inside a DB transaction.
+     * Hapus catatan kehadiran yang dipilih dalam satu DB transaction.
      */
     public function destroy(Request $request, Kehadiran $kehadiran): RedirectResponse
     {

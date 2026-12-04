@@ -16,7 +16,7 @@
     @endphp
 
     <div class="grid gap-6 xl:grid-cols-3">
-        {{-- Profile summary --}}
+        {{-- Ringkasan profil --}}
         <aside class="space-y-4">
             <div class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
                 <div class="mx-auto flex size-20 items-center justify-center rounded-full bg-sky-500 text-2xl font-bold text-white shadow-md">

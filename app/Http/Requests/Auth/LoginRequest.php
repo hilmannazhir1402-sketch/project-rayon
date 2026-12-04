@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 class LoginRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Tentukan apakah pengguna berwenang membuat permintaan ini.
      */
     public function authorize(): bool
     {
@@ -15,7 +15,7 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * Ambil aturan validasi yang berlaku untuk permintaan ini.
      *
      * @return array<string, array<int, string>>
      */
@@ -29,7 +29,7 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Get custom validation messages.
+     * Ambil pesan validasi khusus.
      *
      * @return array<string, string>
      */

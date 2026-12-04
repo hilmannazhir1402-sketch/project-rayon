@@ -11,17 +11,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['rayon_id', 'tanggal', 'keterangan', 'jenis', 'nominal'])]
 class KasRayon extends Model
 {
-    /** Transaction type: income. */
+    /** Jenis transaksi: pemasukan. */
     public const JENIS_PEMASUKAN = 'pemasukan';
 
-    /** Transaction type: expense. */
+    /** Jenis transaksi: pengeluaran. */
     public const JENIS_PENGELUARAN = 'pengeluaran';
 
     /** @use HasFactory<KasRayonFactory> */
     use HasFactory;
 
     /**
-     * Get the attributes that should be cast.
+     * Ambil atribut yang harus dikonversi tipe datanya.
      *
      * @return array<string, string>
      */
@@ -34,7 +34,7 @@ class KasRayon extends Model
     }
 
     /**
-     * Get the rayon this transaction belongs to.
+     * Ambil rayon yang memiliki transaksi ini.
      *
      * @return BelongsTo<Rayon, $this>
      */

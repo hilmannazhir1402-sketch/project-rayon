@@ -57,7 +57,7 @@ return new class extends Migration
     }
 
     /**
-     * Synchronize saldo_kas for rayons that already have kas_rayons rows.
+     * Sinkronkan saldo_kas untuk rayon yang sudah memiliki data kas_rayons.
      */
     private function backfillRayonCashBalances(): void
     {
@@ -74,7 +74,7 @@ return new class extends Migration
     }
 
     /**
-     * Create SQL triggers on kas_rayons for automatic saldo_kas sync and audit logging.
+     * Buat trigger SQL pada kas_rayons untuk sinkronisasi saldo_kas dan pencatatan audit otomatis.
      */
     private function createDatabaseTriggers(): void
     {

@@ -47,7 +47,7 @@ class RoleSplitTest extends TestCase
 
         $this->assertTrue($piket->fresh()->hadir);
 
-        // Ketua may not create student attendance or manage master data.
+        // Ketua tidak boleh membuat kehadiran siswa atau mengelola data master.
         $this->actingAs($ketua)->withoutVite()->get(route('kehadirans.create'))->assertForbidden();
         $this->actingAs($ketua)->withoutVite()->get(route('students.create'))->assertForbidden();
         $this->actingAs($ketua)->withoutVite()->get(route('rayons.index'))->assertForbidden();

@@ -11,23 +11,23 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['student_id', 'tanggal', 'status'])]
 class Kehadiran extends Model
 {
-    /** Attendance status: present. */
+    /** Status kehadiran: hadir. */
     public const STATUS_HADIR = 'hadir';
 
-    /** Attendance status: sick. */
+    /** Status kehadiran: sakit. */
     public const STATUS_SAKIT = 'sakit';
 
-    /** Attendance status: permitted absence. */
+    /** Status kehadiran: izin. */
     public const STATUS_IZIN = 'izin';
 
-    /** Attendance status: absent without permission. */
+    /** Status kehadiran: alpa atau tanpa izin. */
     public const STATUS_ALPA = 'alpa';
 
     /** @use HasFactory<KehadiranFactory> */
     use HasFactory;
 
     /**
-     * Get the attributes that should be cast.
+     * Ambil atribut yang harus dikonversi tipe datanya.
      *
      * @return array<string, string>
      */
@@ -39,7 +39,7 @@ class Kehadiran extends Model
     }
 
     /**
-     * Get the student this attendance record belongs to.
+     * Ambil siswa yang memiliki catatan kehadiran ini.
      *
      * @return BelongsTo<Student, $this>
      */

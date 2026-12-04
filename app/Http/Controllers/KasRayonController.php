@@ -17,7 +17,7 @@ use Illuminate\Validation\ValidationException;
 class KasRayonController extends Controller
 {
     /**
-     * Build a filtered & sorted KasRayon Eloquent query for index and exports.
+     * Bangun kueri Eloquent KasRayon yang sudah difilter dan diurutkan untuk daftar dan ekspor.
      *
      * @return Builder<KasRayon>
      */
@@ -47,7 +47,7 @@ class KasRayonController extends Controller
     }
 
     /**
-     * Display a listing of kas rayon transactions and trigger-synced rayon balances.
+     * Tampilkan daftar transaksi kas rayon beserta saldo yang disinkronkan trigger.
      */
     public function index(Request $request): View
     {
@@ -87,7 +87,7 @@ class KasRayonController extends Controller
     }
 
     /**
-     * Show the form for creating a new kas transaction.
+     * Tampilkan formulir untuk menambah transaksi kas baru.
      */
     public function create(): View
     {
@@ -97,8 +97,8 @@ class KasRayonController extends Controller
     }
 
     /**
-     * Store a kas transaction inside DB::transaction() (2+ tables: kas_rayons, activity_logs,
-     * plus SQL trigger updating rayons.saldo_kas & kas_audit_logs).
+     * Simpan transaksi kas dalam DB::transaction() (2+ tabel: kas_rayons dan activity_logs,
+     * ditambah trigger SQL yang memperbarui rayons.saldo_kas serta kas_audit_logs).
      */
     public function store(StoreKasRayonRequest $request): RedirectResponse
     {
@@ -130,7 +130,7 @@ class KasRayonController extends Controller
     }
 
     /**
-     * Show the form for editing a kas transaction.
+     * Tampilkan formulir untuk mengubah transaksi kas.
      */
     public function edit(KasRayon $kasRayon): View
     {
@@ -141,7 +141,7 @@ class KasRayonController extends Controller
     }
 
     /**
-     * Update a kas transaction inside DB::transaction() with SQL trigger balance recalculation.
+     * Perbarui transaksi kas dalam DB::transaction() dan hitung ulang saldo melalui trigger SQL.
      */
     public function update(UpdateKasRayonRequest $request, KasRayon $kasRayon): RedirectResponse
     {
@@ -180,7 +180,7 @@ class KasRayonController extends Controller
     }
 
     /**
-     * Delete a kas transaction inside DB::transaction() with SQL trigger balance reversal.
+     * Hapus transaksi kas dalam DB::transaction() dan kembalikan saldo melalui trigger SQL.
      */
     public function destroy(Request $request, KasRayon $kasRayon): RedirectResponse
     {

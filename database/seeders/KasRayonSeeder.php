@@ -12,14 +12,14 @@ class KasRayonSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Run the database seeds.
+     * Jalankan data awal database.
      */
     public function run(): void
     {
         $rayon = Rayon::query()->where('nama_rayon', 'Cicurug 8')->firstOrFail();
 
         /**
-         * Sample kas rayon transactions.
+         * Contoh transaksi kas rayon.
          *
          * @var list<array{tanggal: string, keterangan: string, jenis: string, nominal: int}>
          */

@@ -16,23 +16,23 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** Role for teacher administrators (Admin Guru). */
+    /** Role untuk administrator guru (Admin Guru). */
     public const ROLE_GURU = 'guru';
 
-    /** Role for the student administrator / rayon chairman (Admin Siswa). */
+    /** Role untuk administrator siswa / ketua rayon (Admin Siswa). */
     public const ROLE_KETUA = 'ketua';
 
-    /** Role for Pengurus Student (PS). */
+    /** Role untuk Pengurus Siswa (PS). */
     public const ROLE_PS = 'ps';
 
-    /** Role for regular students. */
+    /** Role untuk siswa biasa. */
     public const ROLE_SISWA = 'siswa';
 
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**
-     * Get the attributes that should be cast.
+     * Ambil atribut yang harus dikonversi tipe datanya.
      *
      * @return array<string, string>
      */
@@ -45,7 +45,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Get the student profile linked to this user, if any.
+     * Ambil profil siswa yang terhubung dengan pengguna ini, jika ada.
      *
      * @return HasOne<Student, $this>
      */
@@ -55,7 +55,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Get the PS (Pengurus Student) profile linked to this user, if any.
+     * Ambil profil PS (Pengurus Siswa) yang terhubung dengan pengguna ini, jika ada.
      *
      * @return HasOne<Ps, $this>
      */
@@ -65,7 +65,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Get the activity logs recorded for this user.
+     * Ambil log aktivitas yang tercatat untuk pengguna ini.
      *
      * @return HasMany<ActivityLog, $this>
      */
@@ -75,7 +75,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Determine whether the user is the teacher administrator.
+     * Periksa apakah pengguna adalah administrator guru.
      */
     public function isGuru(): bool
     {
@@ -83,7 +83,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Determine whether the user is the student administrator (rayon chairman).
+     * Periksa apakah pengguna adalah administrator siswa (ketua rayon).
      */
     public function isKetua(): bool
     {
@@ -91,7 +91,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Determine whether the user has the PS role.
+     * Periksa apakah pengguna memiliki role PS.
      */
     public function isPs(): bool
     {
@@ -99,7 +99,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Determine whether the user has the siswa role.
+     * Periksa apakah pengguna memiliki role siswa.
      */
     public function isSiswa(): bool
     {
@@ -107,8 +107,8 @@ class User extends Authenticatable
     }
 
     /**
-     * Determine whether the user may manage student, attendance, piket,
-     * and announcement data (Admin Guru and PS).
+     * Periksa apakah pengguna boleh mengelola data siswa, kehadiran, piket,
+     * dan pengumuman (Admin Guru dan PS).
      */
     public function canManageData(): bool
     {
@@ -116,7 +116,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Determine whether the user may fully manage kas transactions.
+     * Periksa apakah pengguna boleh mengelola seluruh transaksi kas.
      */
     public function canManageCash(): bool
     {
@@ -124,8 +124,8 @@ class User extends Authenticatable
     }
 
     /**
-     * Determine whether the user may record a new kas transaction.
-     * The student administrator may add cash but not edit or delete it.
+     * Periksa apakah pengguna boleh mencatat transaksi kas baru.
+     * Administrator siswa boleh menambah kas, tetapi tidak boleh mengubah atau menghapusnya.
      */
     public function canAddCash(): bool
     {
@@ -133,7 +133,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Determine whether the user may update piket attendance.
+     * Periksa apakah pengguna boleh memperbarui kehadiran piket.
      */
     public function canManagePiketPresence(): bool
     {
@@ -141,7 +141,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Determine whether the user may add or remove documentation photos.
+     * Periksa apakah pengguna boleh menambah atau menghapus foto dokumentasi.
      */
     public function canManageDocumentation(): bool
     {
@@ -149,7 +149,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Human readable label for the user's role.
+     * Ambil label role pengguna yang mudah dibaca.
      */
     public function roleLabel(): string
     {

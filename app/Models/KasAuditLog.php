@@ -12,7 +12,7 @@ class KasAuditLog extends Model
     public const UPDATED_AT = null;
 
     /**
-     * Get the attributes that should be cast.
+     * Ambil atribut yang harus dikonversi tipe datanya.
      *
      * @return array<string, string>
      */
@@ -26,7 +26,7 @@ class KasAuditLog extends Model
     }
 
     /**
-     * Get the rayon associated with this audit log entry.
+     * Ambil rayon yang terhubung dengan catatan log audit ini.
      *
      * @return BelongsTo<Rayon, $this>
      */

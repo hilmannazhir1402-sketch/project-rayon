@@ -21,7 +21,7 @@ class OrmFilterSortAndTransactionTest extends TestCase
         $rayonA = Rayon::factory()->create(['nama_rayon' => 'Cicurug 8']);
         $rayonB = Rayon::factory()->create(['nama_rayon' => 'Tajur 1']);
 
-        // Store student + user account inside DB::transaction().
+        // Simpan siswa dan akun pengguna dalam DB::transaction().
         $this->actingAs($admin)->post(route('students.store'), [
             'rayon_id' => $rayonA->id,
             'nis' => '0055667788',
@@ -45,7 +45,7 @@ class OrmFilterSortAndTransactionTest extends TestCase
             'rombel' => 'DKV',
         ]);
 
-        // Filter by rayon and kelas.
+        // Filter berdasarkan rayon dan kelas.
         $this->actingAs($admin)->withoutVite()
             ->get(route('students.index', ['rayon_id' => $rayonA->id, 'kelas' => '11', 'sort' => 'nama', 'direction' => 'desc']))
             ->assertOk()
@@ -58,7 +58,7 @@ class OrmFilterSortAndTransactionTest extends TestCase
         $ps = User::factory()->ps()->create();
         $rayon = Rayon::factory()->create(['nama_rayon' => 'Cicurug 8', 'saldo_kas' => 0]);
 
-        // 1. Insert pemasukan -> Trigger adds saldo_kas & logs INSERT.
+        // 1. Tambahkan pemasukan -> trigger menambah saldo_kas dan mencatat INSERT.
         $this->actingAs($ps)->post(route('kas-rayons.store'), [
             'rayon_id' => $rayon->id,
             'tanggal' => '2026-12-01',
@@ -76,7 +76,7 @@ class OrmFilterSortAndTransactionTest extends TestCase
         ]);
         $this->assertDatabaseHas('activity_logs', ['modul' => 'Kas Rayon', 'aksi' => 'CREATE']);
 
-        // 2. Attempt pengeluaran exceeding saldo_kas -> Validation fails & DB::transaction rolls back cleanly.
+        // 2. Coba pengeluaran melebihi saldo_kas -> validasi gagal dan transaksi dibatalkan.
         $this->actingAs($ps)->post(route('kas-rayons.store'), [
             'rayon_id' => $rayon->id,
             'tanggal' => '2026-12-02',
@@ -88,7 +88,7 @@ class OrmFilterSortAndTransactionTest extends TestCase
         $this->assertSame(200_000, $rayon->fresh()->saldo_kas);
         $this->assertSame(1, KasRayon::query()->count());
 
-        // 3. Valid pengeluaran & update -> Trigger recalculates saldo_kas.
+        // 3. Pengeluaran valid dan pembaruan -> trigger menghitung ulang saldo_kas.
         $this->actingAs($ps)->post(route('kas-rayons.store'), [
             'rayon_id' => $rayon->id,
             'tanggal' => '2026-12-02',
@@ -111,7 +111,7 @@ class OrmFilterSortAndTransactionTest extends TestCase
 
         $this->assertSame(125_000, $rayon->fresh()->saldo_kas);
 
-        // 4. Delete expense -> Trigger restores saldo_kas to 200_000 and logs DELETE.
+        // 4. Hapus pengeluaran -> trigger mengembalikan saldo_kas menjadi 200_000 dan mencatat DELETE.
         $this->actingAs($ps)->delete(route('kas-rayons.destroy', $expense))
             ->assertRedirect(route('kas-rayons.index'));
 
@@ -132,7 +132,7 @@ class OrmFilterSortAndTransactionTest extends TestCase
             'status' => Kehadiran::STATUS_HADIR,
         ])->assertRedirect(route('kehadirans.index'));
 
-        // Duplicate same student + date rejected.
+        // Duplikat siswa dan tanggal yang sama ditolak.
         $this->actingAs($ps)->post(route('kehadirans.store'), [
             'student_id' => $student->id,
             'tanggal' => '2026-12-03',
