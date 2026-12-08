@@ -101,7 +101,7 @@
             <div class="flex flex-1 flex-col">
                 <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4">
                     <div>
-                        <h1 class="text-lg font-bold tracking-tight text-slate-900">@yield('page-title', 'Dashboard')</h1>
+                        <h1 class="text-lg font-bold tracking-tight text-slate-900">@yield('page-title', trim($__env->yieldContent('title', 'Dashboard')))</h1>
                         @hasSection('page-subtitle')
                             <p class="text-xs text-slate-500">@yield('page-subtitle')</p>
                         @endif

@@ -97,14 +97,10 @@
             </div>
         </section>
 
-        <div class="grid gap-3 sm:grid-cols-4">
+        <div class="grid gap-3 sm:grid-cols-3">
             <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3">
                 <p class="text-xs font-medium text-emerald-700">Hadir</p>
                 <p class="mt-1 text-2xl font-bold text-emerald-800">{{ $summaryCounts['hadir'] ?? 0 }}</p>
-            </div>
-            <div class="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3">
-                <p class="text-xs font-medium text-amber-700">Sakit</p>
-                <p class="mt-1 text-2xl font-bold text-amber-800">{{ $summaryCounts['sakit'] ?? 0 }}</p>
             </div>
             <div class="rounded-xl border border-sky-200 bg-sky-50/70 px-4 py-3">
                 <p class="text-xs font-medium text-sky-700">Izin</p>

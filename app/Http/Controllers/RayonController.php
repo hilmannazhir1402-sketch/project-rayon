@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 class RayonController extends Controller
 {
     /**
-     * Tampilkan daftar data master rayon dengan filter dan pengurutan.
+     * Tampilkan daftar data ketua rayon dengan filter dan pengurutan.
      */
     public function index(Request $request): View
     {

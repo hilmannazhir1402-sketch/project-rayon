@@ -48,37 +48,44 @@ class AuthAndAuthorizationTest extends TestCase
         ]);
     }
 
-    public function test_student_registration_rejects_an_unknown_or_already_linked_nis(): void
+    public function test_student_registration_ignores_an_unknown_or_already_linked_nis(): void
     {
         $rayon = Rayon::factory()->create();
         $linkedUser = User::factory()->siswa()->create();
-        Student::factory()->for($rayon)->create([
+        $linkedStudent = Student::factory()->for($rayon)->create([
             'nis' => '0011223344',
             'user_id' => $linkedUser->id,
         ]);
 
-        $this->from(route('register'))->post(route('register.store'), [
+        // NIS tidak dikenal: pendaftaran tetap berhasil, hanya tidak terhubung.
+        $this->post(route('register.store'), [
             'username' => 'siswa_baru',
             'email' => 'siswa.baru@wikrama.sch.id',
             'nis' => '0000000000',
             'password' => 'secret123',
             'password_confirmation' => 'secret123',
         ])
-            ->assertRedirect(route('register'))
-            ->assertSessionHasErrors('nis');
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('registered_username', 'siswa_baru');
 
-        $this->from(route('register'))->post(route('register.store'), [
+        $user = User::query()->where('username', 'siswa_baru')->firstOrFail();
+        $this->assertNull($user->student);
+
+        // NIS sudah terhubung ke akun lain: pendaftaran tetap berhasil,
+        // tetapi data siswa tidak diambil alih.
+        $this->post(route('register.store'), [
             'username' => 'siswa_lain',
             'email' => 'siswa.lain@wikrama.sch.id',
             'nis' => '0011223344',
             'password' => 'secret123',
             'password_confirmation' => 'secret123',
         ])
-            ->assertRedirect(route('register'))
-            ->assertSessionHasErrors('nis');
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('registered_username', 'siswa_lain');
 
-        $this->assertDatabaseMissing('users', ['username' => 'siswa_baru']);
-        $this->assertDatabaseMissing('users', ['username' => 'siswa_lain']);
+        $userLain = User::query()->where('username', 'siswa_lain')->firstOrFail();
+        $this->assertNull($userLain->student);
+        $this->assertSame($linkedUser->id, $linkedStudent->fresh()->user_id);
     }
 
     public function test_user_can_login_with_username_or_email_and_logout(): void

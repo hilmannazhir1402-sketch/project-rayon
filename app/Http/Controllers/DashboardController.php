@@ -11,12 +11,13 @@ use App\Models\Rayon;
 use App\Models\SaranMasukan;
 use App\Models\Student;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(Request $request): View
     {
-        $user = auth()->user();
+        $user = $request->user();
         $user?->load(['student:id,user_id,nama', 'ps:id,user_id,nama']);
 
         $greetingName = match (true) {

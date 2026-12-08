@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Edit Jadwal Piket')
-@section('page-title', 'Edit Jadwal Piket')
 
 @section('content')
     <div class="max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">

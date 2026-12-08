@@ -27,7 +27,7 @@ class RegisterRequest extends FormRequest
         return [
             'username' => ['required', 'string', 'min:3', 'max:50', 'alpha_dash', Rule::unique(User::class, 'username')],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique(User::class, 'email')],
-            'nis' => ['nullable', 'string', 'max:20', Rule::exists('students', 'nis')->whereNull('user_id')],
+            'nis' => ['nullable', 'string', 'max:20'],
             'password' => ['required', 'string', 'confirmed', Password::min(6)],
         ];
     }
@@ -45,7 +45,6 @@ class RegisterRequest extends FormRequest
             'username.unique' => 'Username sudah digunakan.',
             'email.required' => 'Email wajib diisi.',
             'email.unique' => 'Email sudah terdaftar.',
-            'nis.exists' => 'NIS tidak ditemukan atau sudah terhubung ke akun lain.',
             'password.required' => 'Password wajib diisi.',
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
         ];

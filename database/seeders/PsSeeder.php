@@ -29,7 +29,7 @@ class PsSeeder extends Seeder
         );
 
         Ps::query()->updateOrCreate(
-            ['nama' => 'Rina Kusuma', 'rayon_id' => $rayon->id],
+            ['nama' => 'Shinta Oktavia', 'rayon_id' => $rayon->id],
             [
                 'user_id' => null,
                 'nomor_hp' => '081234567810',
